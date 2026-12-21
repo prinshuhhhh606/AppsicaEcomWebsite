@@ -10,10 +10,31 @@
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 20px;
-  max-width: 640px;
+  max-width: 660px;
   margin: 0 auto;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+}
+
+.searchbar-autocomplete-body .autocomplete-dropdown {
+  position: static;
+  box-shadow: none;
+  border: none;
+  border-radius: 0 0 20px 20px;
+  max-height: 65vh;
+}
+
+@media (max-width: 580px) {
+  .searchbar-overlay {
+    padding: 12px 10px 0;
+  }
+  .searchbar-modal {
+    border-radius: 16px;
+  }
+  .searchbar-form {
+    padding: 12px 14px;
+    gap: 8px;
+  }
 }
 
 .searchbar-form {

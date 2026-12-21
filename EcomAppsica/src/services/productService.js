@@ -343,22 +343,125 @@ export const productService = {
     }
   },
 
-  search: async (query, params = {}) => {
-    const key = getCacheKey(`/products/search`, { q: query, ...params });
+  search: async (query, params = {}, options = {}) => {
+    const cleanParams = { q: query, ...params };
+    const key = getCacheKey(`/products/search`, cleanParams);
+    const cached = memoryCache.get(key);
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS && !options.skipCache) {
+      return cached.data;
+    }
+    try {
+      const res = await api.get('/products/search', {
+        params: cleanParams,
+        signal: options.signal,
+      });
+      memoryCache.set(key, { data: res.data, timestamp: Date.now() });
+      return res.data;
+    } catch (err) {
+      if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+        throw err;
+      }
+      const matched = FALLBACK_CATALOG.filter(
+        (p) => matchesSearch(p, query) && matchesCategory(p, params.category)
+      );
+      return {
+        success: true,
+        products: matched,
+        total: matched.length,
+        page: 1,
+        limit: 20,
+        totalPages: 1,
+        query,
+        fromFallback: true,
+      };
+    }
+  },
+
+  getSuggestions: async (query, options = {}) => {
+    const q = (query || '').trim();
+    if (q.length < 2) {
+      return { suggestions: [], categories: [], brands: [], correctedQuery: null };
+    }
+    const key = getCacheKey('/products/search/suggestions', { q, pincode: options.pincode || '' });
+    const cached = memoryCache.get(key);
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+      return cached.data;
+    }
+
+    const res = await api.get('/products/search/suggestions', {
+      params: { q, ...(options.pincode ? { pincode: options.pincode } : {}) },
+      signal: options.signal,
+    });
+    const payload = res.data?.data || res.data;
+    memoryCache.set(key, { data: payload, timestamp: Date.now() });
+    return payload;
+  },
+
+  getSearchFilters: async (query, options = {}) => {
+    try {
+      const res = await api.get('/products/search/filters', {
+        params: { q: query || '', ...(options.pincode ? { pincode: options.pincode } : {}) },
+        signal: options.signal,
+      });
+      return res.data?.data || res.data;
+    } catch {
+      return { categories: [], brands: [], subcategories: [], priceRange: { min: 0, max: 100000 } };
+    }
+  },
+
+  getPopularSearches: async () => {
+    const key = '/products/search/popular';
     const cached = memoryCache.get(key);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
       return cached.data;
     }
     try {
-      const res = await api.get('/products/search', { params: { q: query, ...params } });
-      memoryCache.set(key, { data: res.data, timestamp: Date.now() });
-      return res.data;
+      const res = await api.get('/products/search/popular');
+      const terms = res.data?.popular || res.data?.data?.popular || [];
+      memoryCache.set(key, { data: terms, timestamp: Date.now() });
+      return terms;
     } catch {
-      const matched = FALLBACK_CATALOG.filter(
-        (p) => matchesSearch(p, query) && matchesCategory(p, params.category)
-      );
-      return { success: true, products: matched };
+      return ['Samsung Mobile', 'iPhone 15', 'Wireless Headphones', 'Running Shoes', 'Smartwatch'];
     }
+  },
+
+  trackSearchClick: (query, productId) => {
+    if (!query || !productId) return;
+    api.post('/products/search/track-click', { query, productId }).catch(() => {});
+  },
+
+  getRecentSearches: () => {
+    try {
+      const raw = localStorage.getItem('waynemart_recent_searches');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveRecentSearch: (term) => {
+    const clean = (term || '').trim();
+    if (!clean) return [];
+    try {
+      const current = productService.getRecentSearches().filter(
+        (item) => item.toLowerCase() !== clean.toLowerCase()
+      );
+      const updated = [clean, ...current].slice(0, 8);
+      localStorage.setItem('waynemart_recent_searches', JSON.stringify(updated));
+      return updated;
+    } catch {
+      return [];
+    }
+  },
+
+  clearRecentSearches: () => {
+    try {
+      localStorage.removeItem('waynemart_recent_searches');
+    } catch {
+      // Ignore storage errors
+    }
+    return [];
   },
 
   getFeatured: async () => {

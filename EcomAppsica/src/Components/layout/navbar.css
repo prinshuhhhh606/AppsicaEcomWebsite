@@ -133,11 +133,16 @@
 }
 
 /* Wide Centered Search Bar */
-.navbar-search-bar {
+.navbar-search-wrap {
   flex: 1;
   max-width: 580px;
   min-width: 220px;
   margin: 0 24px;
+  position: relative;
+}
+
+.navbar-search-bar {
+  width: 100%;
   position: relative;
   display: flex;
   align-items: center;
@@ -147,6 +152,25 @@
   border-radius: 999px;
   padding: 0 5px 0 18px;
   transition: all 0.25s ease;
+}
+
+.navbar-search-clear {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-right: 4px;
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s;
+}
+
+.navbar-search-clear:hover {
+  color: #ef4444;
+  background: #fee2e2;
 }
 
 .navbar-search-bar:focus-within {
@@ -574,7 +598,7 @@
    RESPONSIVE DESIGN FOR NAVBAR
    ------------------------------------------------------------ */
 @media (max-width: 960px) {
-  .navbar-search-bar {
+  .navbar-search-wrap {
     margin: 0 14px;
     max-width: 400px;
   }
@@ -590,8 +614,9 @@
   .mobile-toggle-btn {
     display: flex;
   }
-  .navbar-search-bar {
+  .navbar-search-wrap {
     margin: 0 10px;
+    min-width: 150px;
   }
   .logo-tagline {
     display: none;
@@ -611,7 +636,7 @@
   .navbar-topbar .topbar-item:nth-child(n+4) {
     display: none;
   }
-  .navbar-search-bar {
+  .navbar-search-wrap {
     display: none;
   }
   .mobile-search-btn {

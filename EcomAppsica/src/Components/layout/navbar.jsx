@@ -26,8 +26,10 @@ import { CartContext } from '../../context/CartContextValue';
 import { WishlistContext } from '../../context/WishlistContextValue';
 import { AuthContext } from '../../context/AuthContextValue';
 import SearchBar from './SearchBar';
+import SearchAutocomplete from './SearchAutocomplete';
 import MobileMenu from './MobileMenu';
 import { useDropdown } from '../../hooks/useDropdown';
+import { useProductSearchAutocomplete } from '../../hooks/useProductSearchAutocomplete';
 import './navbar.css';
 
 const Navbar = () => {
@@ -35,8 +37,30 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const categoriesRef = useRef(null);
+  const searchBoxRef = useRef(null);
+
+  const {
+    query: searchQuery,
+    setQuery: setSearchQuery,
+    isOpen: autocompleteOpen,
+    setIsOpen: setAutocompleteOpen,
+    loading: searchLoading,
+    error: searchError,
+    suggestions,
+    categories: searchCategories,
+    correctedQuery,
+    activeIndex,
+    recentSearches,
+    popularSearches,
+    submitQuery,
+    selectProduct,
+    selectCategory,
+    clearRecent,
+    clearInput,
+    handleKeyDown,
+    retry: retrySearch,
+  } = useProductSearchAutocomplete();
 
   const {
     isOpen: isDropdownOpen,
@@ -59,16 +83,19 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close categories dropdown on outside click
+  // Close categories & search autocomplete on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (categoriesRef.current && !categoriesRef.current.contains(e.target)) {
         setCategoriesOpen(false);
       }
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) {
+        setAutocompleteOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [setAutocompleteOpen]);
 
   // Sync categories open state on route change
   const [prevPath, setPrevPath] = useState(location.pathname);
@@ -114,7 +141,7 @@ const Navbar = () => {
   const handleInlineSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      submitQuery(searchQuery);
     } else {
       setSearchOpen(true);
     }
@@ -163,19 +190,60 @@ const Navbar = () => {
               </div>
             </Link>
 
-            {/* Wide Center Search Bar */}
-            <form className="navbar-search-bar" onSubmit={handleInlineSearch}>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products, brands and more..."
-                className="navbar-search-input"
-              />
-              <button type="submit" className="navbar-search-submit" title="Search">
-                <Search size={16} />
-              </button>
-            </form>
+            {/* Wide Center Search Bar with Live Autocomplete */}
+            <div className="navbar-search-wrap" ref={searchBoxRef}>
+              <form className="navbar-search-bar" onSubmit={handleInlineSearch}>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setAutocompleteOpen(true);
+                  }}
+                  onFocus={() => setAutocompleteOpen(true)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Search products, brands, categories..."
+                  className="navbar-search-input"
+                  aria-label="Search products"
+                  aria-autocomplete="list"
+                  aria-expanded={autocompleteOpen}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="navbar-search-clear"
+                    onClick={clearInput}
+                    title="Clear search"
+                    aria-label="Clear search"
+                  >
+                    <X size={15} />
+                  </button>
+                )}
+                <button type="submit" className="navbar-search-submit" title="Search" aria-label="Submit search">
+                  <Search size={16} />
+                </button>
+              </form>
+
+              {autocompleteOpen && (
+                <SearchAutocomplete
+                  query={searchQuery}
+                  loading={searchLoading}
+                  error={searchError}
+                  suggestions={suggestions}
+                  categories={searchCategories}
+                  correctedQuery={correctedQuery}
+                  recentSearches={recentSearches}
+                  popularSearches={popularSearches}
+                  activeIndex={activeIndex}
+                  onSelectProduct={selectProduct}
+                  onSelectQuery={submitQuery}
+                  onSelectCategory={selectCategory}
+                  onClearRecent={clearRecent}
+                  onRetry={retrySearch}
+                  onSubmitSearch={() => submitQuery(searchQuery)}
+                />
+              )}
+            </div>
 
             {/* Right Action Icons with Text Below (Account, Wishlist, Cart) */}
             <div className="navbar-action-group">

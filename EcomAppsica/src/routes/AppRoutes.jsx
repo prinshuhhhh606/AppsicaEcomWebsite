@@ -5,6 +5,7 @@ import { AuthContext } from '../context/AuthContextValue';
 // Public & Store Pages
 import Home from '../pages/home/Home';
 import Products from '../pages/shop/Products';
+import SearchResults from '../pages/shop/SearchResults';
 import ProductDetails from '../pages/product/ProductDetails';
 import Cart from '../pages/cart/Cart';
 
@@ -176,7 +177,7 @@ export default function AppRoutes() {
       <Route path="/brands" element={<Navigate to="/products?filter=brands" replace />} />
       <Route path="/inspiration" element={<Navigate to="/products?filter=inspiration" replace />} />
       <Route path="/category/:slug" element={<Products />} />
-      <Route path="/search" element={<Products />} />
+      <Route path="/search" element={<SearchResults />} />
       <Route path="/product/:id" element={<ProductDetails />} />
 
       {/* Cart (Public - Guests can manage cart) */}

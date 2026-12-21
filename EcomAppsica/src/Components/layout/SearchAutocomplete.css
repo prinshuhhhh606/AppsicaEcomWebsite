@@ -1,0 +1,267 @@
+/* ============================================================
+   WayneMart Intelligent Live Search Autocomplete Dropdown
+   ============================================================ */
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(6, 59, 44, 0.06);
+  z-index: 420;
+  max-height: min(72vh, 520px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+}
+
+.autocomplete-section {
+  padding: 6px 4px;
+}
+
+.autocomplete-section + .autocomplete-section {
+  border-top: 1px solid #f1f3ee;
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+.autocomplete-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.autocomplete-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.autocomplete-clear-all {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.autocomplete-clear-all:hover {
+  background: #fee2e2;
+}
+
+.autocomplete-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 8px 6px;
+}
+
+.autocomplete-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f8f9f6;
+  color: #1f2937;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.autocomplete-chip:hover,
+.autocomplete-chip.active {
+  background: #063b2c;
+  color: #ffffff;
+  border-color: #063b2c;
+}
+
+.autocomplete-correction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 4px 6px 8px;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: #92400e;
+}
+
+.autocomplete-correction button {
+  background: none;
+  border: none;
+  color: #063b2c;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+/* Product Suggestion Row */
+.autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #111827;
+  transition: background 0.15s ease;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.active {
+  background: #f4efe6;
+}
+
+.autocomplete-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f3f4f1;
+  border: 1px solid #eaede7;
+  flex-shrink: 0;
+}
+
+.autocomplete-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.autocomplete-item-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.autocomplete-highlight {
+  background: #fef08a;
+  color: #063b2c;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.autocomplete-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.autocomplete-item-brand {
+  font-weight: 700;
+  color: #063b2c;
+}
+
+.autocomplete-item-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.autocomplete-item-price {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #063b2c;
+}
+
+.autocomplete-item-discount {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+/* Skeletons */
+.autocomplete-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+}
+
+.autocomplete-skeleton-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.autocomplete-skeleton-lines {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.autocomplete-skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+}
+
+/* Empty & Error States */
+.autocomplete-state {
+  padding: 24px 16px;
+  text-align: center;
+  color: #4b5563;
+  font-size: 0.88rem;
+}
+
+.autocomplete-state p {
+  margin-bottom: 10px;
+}
+
+.autocomplete-footer-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-top: 1px solid #f1f3ee;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  color: #063b2c;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.autocomplete-footer-action:hover {
+  background: #f8f9f6;
+  border-radius: 10px;
+}

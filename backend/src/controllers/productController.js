@@ -2,6 +2,7 @@ const Product = require('../models/product');
 const Category = require('../models/category');
 const Review = require('../models/review');
 const asyncHandler = require('../utils/asyncHandler');
+const { invalidateSearchCache } = require('../services/searchEngineService');
 
 // Ultra-fast in-memory cache for catalog queries (<1ms response time)
 const productsCache = new Map();
@@ -14,6 +15,7 @@ const CACHE_TTL_MS = 60 * 1000; // 60 seconds
 const invalidateProductsCache = () => {
   productsCache.clear();
   featuredCache = { data: null, timestamp: 0 };
+  invalidateSearchCache();
 };
 
 const invalidateFeaturedCache = () => {
