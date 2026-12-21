@@ -3,11 +3,37 @@ const Category = require('../models/category');
 const Review = require('../models/review');
 const asyncHandler = require('../utils/asyncHandler');
 
+// Ultra-fast in-memory cache for catalog queries (<1ms response time)
+const productsCache = new Map();
+const PRODUCTS_CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
+
+// In-memory cache for ultra-fast featured products response (<1ms)
+let featuredCache = { data: null, timestamp: 0 };
+const CACHE_TTL_MS = 60 * 1000; // 60 seconds
+
+const invalidateProductsCache = () => {
+  productsCache.clear();
+  featuredCache = { data: null, timestamp: 0 };
+};
+
+const invalidateFeaturedCache = () => {
+  invalidateProductsCache();
+};
+
 // @desc    Get all products with filtering, sorting, pagination
 // @route   GET /api/products
 // @access  Public
 const getAll = asyncHandler(async (req, res) => {
   const { category, minPrice, maxPrice, rating, sort = 'newest', page = 1, limit = 50, filter, brand } = req.query;
+
+  // Ultra-fast Cache Check (0ms response)
+  const cacheKey = req.originalUrl || JSON.stringify(req.query);
+  const cached = productsCache.get(cacheKey);
+  if (cached && Date.now() - cached.timestamp < PRODUCTS_CACHE_TTL_MS) {
+    res.setHeader('X-Cache', 'HIT');
+    res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    return res.json(cached.data);
+  }
 
   const andConditions = [
     { isArchived: { $ne: true } },
@@ -15,10 +41,19 @@ const getAll = asyncHandler(async (req, res) => {
     { $or: [{ vendor: null }, { vendorStatus: 'approved' }] },
   ];
 
-  // Filter by category (either category slug or ObjectId)
+  // Filter by category (either category slug, alias, or ObjectId)
   if (category) {
+    const slugLower = category.toLowerCase();
+    const slugCandidates =
+      slugLower === 'home-living' || slugLower === 'home'
+        ? ['home', 'home-living']
+        : [slugLower];
+
     const foundCategory = await Category.findOne({
-      $or: [{ slug: category.toLowerCase() }, { _id: category.match(/^[0-9a-fA-F]{24}$/) ? category : null }],
+      $or: [
+        { slug: { $in: slugCandidates } },
+        { _id: category.match(/^[0-9a-fA-F]{24}$/) ? category : null },
+      ],
     });
     if (foundCategory) {
       andConditions.push({ category: foundCategory._id });
@@ -86,14 +121,21 @@ const getAll = asyncHandler(async (req, res) => {
     .limit(limitNum)
     .lean();
 
-  res.json({
+  const payload = {
     success: true,
     count: products.length,
     total,
     page: pageNum,
     pages: Math.ceil(total / limitNum) || 1,
     products,
-  });
+  };
+
+  // Cache in memory for ultra-fast subsequent requests (<1ms)
+  productsCache.set(cacheKey, { data: payload, timestamp: Date.now() });
+
+  res.setHeader('X-Cache', 'MISS');
+  res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  res.json(payload);
 });
 
 // @desc    Get single product by ID
@@ -136,7 +178,13 @@ const getByCategory = asyncHandler(async (req, res) => {
   const { slug } = req.params;
   const { sort = 'newest' } = req.query;
 
-  const category = await Category.findOne({ slug: slug.toLowerCase() });
+  const slugLower = slug.toLowerCase();
+  const slugCandidates =
+    slugLower === 'home-living' || slugLower === 'home'
+      ? ['home', 'home-living']
+      : [slugLower];
+
+  const category = await Category.findOne({ slug: { $in: slugCandidates } });
   if (!category) {
     return res.json({ success: true, count: 0, products: [] });
   }
@@ -165,37 +213,53 @@ const getByCategory = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Search products
+// @desc    Search products (matches name, description, brand, tags, and category)
 // @route   GET /api/products/search
 // @access  Public
 const search = asyncHandler(async (req, res) => {
-  const { q = '', sort = 'newest' } = req.query;
+  const { q = '', sort = 'newest', category } = req.query;
   const term = q.trim();
 
-  const baseFilter = {
-    isArchived: { $ne: true },
-    isActive: { $ne: false },
-    $or: [{ vendor: null }, { vendorStatus: 'approved' }],
-  };
+  const andConditions = [
+    { isArchived: { $ne: true } },
+    { isActive: { $ne: false } },
+    { $or: [{ vendor: null }, { vendorStatus: 'approved' }] },
+  ];
 
-  let query = { ...baseFilter };
+  if (category) {
+    const slugLower = category.toLowerCase();
+    const slugCandidates =
+      slugLower === 'home-living' || slugLower === 'home'
+        ? ['home', 'home-living']
+        : [slugLower];
+    const foundCategory = await Category.findOne({ slug: { $in: slugCandidates } });
+    if (foundCategory) {
+      andConditions.push({ category: foundCategory._id });
+    }
+  }
 
   if (term) {
-    const regex = new RegExp(term, 'i');
-    query = {
-      $and: [
-        baseFilter,
-        {
-          $or: [
-            { name: regex },
-            { description: regex },
-            { brand: regex },
-            { tags: regex },
-          ],
-        },
-      ],
-    };
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, 'i');
+    const matchingCategories = await Category.find({
+      $or: [{ name: regex }, { slug: regex }],
+    }).select('_id');
+    const matchingCatIds = matchingCategories.map((c) => c._id);
+
+    const searchOr = [
+      { name: regex },
+      { description: regex },
+      { brand: regex },
+      { tags: regex },
+    ];
+    if (matchingCatIds.length > 0) {
+      searchOr.push({ category: { $in: matchingCatIds } });
+    }
+
+    andConditions.push({ $or: searchOr });
   }
+
+  const query = { $and: andConditions };
 
   let sortOption = { createdAt: -1 };
   if (sort === 'price_low') sortOption = { price: 1 };
@@ -214,14 +278,6 @@ const search = asyncHandler(async (req, res) => {
     products,
   });
 });
-
-// In-memory cache for ultra-fast featured products response (<1ms)
-let featuredCache = { data: null, timestamp: 0 };
-const CACHE_TTL_MS = 60 * 1000; // 60 seconds
-
-const invalidateFeaturedCache = () => {
-  featuredCache = { data: null, timestamp: 0 };
-};
 
 // @desc    Get featured products
 // @route   GET /api/products/featured
