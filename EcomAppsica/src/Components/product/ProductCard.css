@@ -141,3 +141,35 @@
 }
 
 .product-add-btn.adding { opacity: 0.85; }
+
+@media (hover: none), (max-width: 768px) {
+  .product-card-overlay {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card-body {
+    padding: 12px;
+  }
+  .product-name {
+    font-size: 0.86rem;
+    margin-bottom: 6px;
+  }
+  .product-price {
+    font-size: 1rem;
+  }
+  .product-original-price {
+    font-size: 0.76rem;
+  }
+  .product-add-btn {
+    font-size: 0.78rem;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .overlay-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

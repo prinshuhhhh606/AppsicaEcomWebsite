@@ -16,6 +16,7 @@ import {
   Tag,
   Sparkles,
   Sparkle,
+  Home as HomeIcon,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContextValue';
 import './MobileMenu.css';
@@ -30,6 +31,8 @@ const NAV = [
   { to: '/track-order', icon: Truck, label: 'Track Order', highlight: true },
   { to: '/category/electronics', icon: Laptop, label: 'Electronics' },
   { to: '/category/fashion', icon: Shirt, label: 'Fashion' },
+  { to: '/category/home', icon: HomeIcon, label: 'Home & Living' },
+  { to: '/category/beauty', icon: Sparkle, label: 'Beauty & Wellness' },
   { to: '/my-orders', icon: Package, label: 'My Orders' },
   { to: '/wishlist', icon: Heart, label: 'Wishlist' },
   { to: '/account/profile', icon: User, label: 'Profile' },
@@ -84,13 +87,11 @@ const MobileMenu = ({ onClose }) => {
               type="button"
               className={`mobile-nav-item ${highlight ? 'orders-highlight' : ''}`}
               style={{
-                background: highlight ? 'rgba(99,102,241,0.1)' : 'transparent',
+                background: 'transparent',
                 border: 'none',
                 width: '100%',
                 textAlign: 'left',
                 cursor: 'pointer',
-                color: highlight ? '#818cf8' : 'inherit',
-                fontWeight: highlight ? 600 : 'normal',
                 fontFamily: 'inherit',
               }}
               onClick={() => handleItemClick(to)}

@@ -104,6 +104,19 @@
   transform: translateY(-1px);
 }
 
+.newsletter-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(167, 243, 208, 0.4);
+  color: #ecfdf5;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .newsletter-privacy {
   font-size: 0.74rem;
   color: #a7f3d0;
@@ -181,7 +194,7 @@
   display: grid;
   grid-template-columns: 1.35fr 1fr 1fr 1fr;
   gap: 48px;
-  padding: 110px 0 70px;
+  padding: 72px 0 56px;
 }
 
 /* Brand Column */
@@ -411,26 +424,55 @@
 }
 
 @media (max-width: 640px) {
+  .footer-wrapper {
+    margin-top: 48px;
+  }
+  .footer-newsletter-container {
+    margin-bottom: 36px;
+  }
   .footer-newsletter-card {
-    padding: 26px 20px;
+    padding: 24px 18px;
+    gap: 22px;
   }
   .newsletter-info {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
+  .newsletter-input-wrap {
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 8px;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .newsletter-input-wrap input {
+    padding: 10px 12px;
+    width: 100%;
+  }
+  .newsletter-btn {
+    width: 100%;
+    padding: 12px;
+  }
+  .footer-trust-strip {
+    padding: 32px 0;
+  }
   .footer-trust-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
   .footer-inner {
     grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 45px 0 35px;
+    gap: 28px;
+    padding: 40px 0 32px;
   }
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+  .footer-legal {
+    flex-wrap: wrap;
+    gap: 14px;
   }
 }

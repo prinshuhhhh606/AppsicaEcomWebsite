@@ -66,4 +66,11 @@
   color: #063b2c;
 }
 .mobile-nav-item.admin { color: #063b2c; }
-.mobile-nav-item.orders-highlight { background: rgba(6, 59, 44, 0.08) !important; color: #063b2c !important; }
+.mobile-nav-item.orders-highlight { background: rgba(6, 59, 44, 0.08) !important; color: #063b2c !important; font-weight: 700 !important; }
+
+.mobile-menu-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid #f1f3ee;
+  background: #fafbf9;
+}

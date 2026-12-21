@@ -7,6 +7,7 @@ import { NotificationProvider } from './context/NotificationContext';
 import Navbar from './Components/layout/navbar';
 import Footer from './Components/layout/footer';
 import AppRoutes from './routes/AppRoutes';
+import { productService } from './services/productService';
 import './App.css';
 
 function Storefront() {
@@ -18,6 +19,8 @@ function Storefront() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = 'store';
+    // Warm up product cache in background for instant 0s loading
+    productService.preloadAll();
   }, []);
 
   return (

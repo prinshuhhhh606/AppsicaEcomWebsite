@@ -270,7 +270,8 @@
   box-shadow: 0 2px 6px rgba(6, 59, 44, 0.2);
 }
 
-.mobile-toggle-btn {
+.mobile-toggle-btn,
+.mobile-search-btn {
   display: none;
 }
 
@@ -599,16 +600,27 @@
 
 @media (max-width: 580px) {
   .navbar-topbar-inner {
-    font-size: 0.68rem;
-    gap: 8px;
+    font-size: 0.66rem;
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
   .navbar-topbar .topbar-divider {
+    display: none;
+  }
+  .navbar-topbar .topbar-item:nth-child(n+4) {
     display: none;
   }
   .navbar-search-bar {
     display: none;
   }
+  .mobile-search-btn {
+    display: flex;
+  }
+  .navbar-action-group {
+    gap: 10px;
+  }
   .logo-name {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 }

@@ -29,6 +29,7 @@ import OrderConfirmation from '../pages/orders/OrderConfirmation';
 import AdminLayout from '../admin/layout/AdminLayout';
 import { adminRouteElements } from '../admin/routes/AdminRoutes';
 import NotFound from '../pages/errors/NotFound';
+import Legal from '../pages/legal/Legal';
 
 // Vendor Panel Pages
 import VendorAuth from '../vendor/pages/VendorAuth';
@@ -299,6 +300,11 @@ export default function AppRoutes() {
         <Route path="notifications" element={<DeliveryNotifications />} />
         <Route path="profile" element={<DeliveryProfile />} />
       </Route>
+
+      {/* Legal & Policy Pages */}
+      <Route path="/privacy" element={<Legal type="privacy" />} />
+      <Route path="/terms" element={<Legal type="terms" />} />
+      <Route path="/refund" element={<Legal type="refund" />} />
 
       {/* 404 Not Found Fallback */}
       <Route path="*" element={<NotFound />} />

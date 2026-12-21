@@ -1,9 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, TrendingUp } from 'lucide-react';
+import { Search, X, TrendingUp, Grid } from 'lucide-react';
 import './SearchBar.css';
 
-const POPULAR = ['iPhone', 'Sneakers', 'Laptop', 'T-Shirt', 'Headphones'];
+const POPULAR = ['Headphones', 'Shirt', 'Serum', 'Espresso', 'Backpack', 'Smartwatch', 'Leather Tote'];
+const CATEGORY_CHIPS = [
+  { label: 'Electronics', slug: 'electronics' },
+  { label: 'Fashion', slug: 'fashion' },
+  { label: 'Home & Living', slug: 'home' },
+  { label: 'Beauty', slug: 'beauty' },
+];
 
 const SearchBar = ({ onClose }) => {
   const [query, setQuery] = useState('');
@@ -24,6 +30,11 @@ const SearchBar = ({ onClose }) => {
     onClose();
   };
 
+  const handleCategory = (slug) => {
+    navigate(`/category/${slug}`);
+    onClose();
+  };
+
   return (
     <div className="searchbar-overlay animate-fadeIn" onClick={onClose}>
       <div className="searchbar-modal animate-slideDown" onClick={e => e.stopPropagation()}>
@@ -37,7 +48,7 @@ const SearchBar = ({ onClose }) => {
             placeholder="Search products, brands, categories..."
             className="searchbar-input"
           />
-          {query && <button type="button" className="searchbar-clear" onClick={() => setQuery('')}><X size={18} /></button>}
+          {query && <button type="button" className="searchbar-clear" onClick={() => setQuery('')} aria-label="Clear search"><X size={18} /></button>}
           <button type="submit" className="btn btn-primary btn-sm">Search</button>
         </form>
 
@@ -45,7 +56,16 @@ const SearchBar = ({ onClose }) => {
           <p className="popular-title"><TrendingUp size={14} /> Popular Searches</p>
           <div className="popular-tags">
             {POPULAR.map(t => (
-              <button key={t} className="popular-tag" onClick={() => handlePopular(t)}>{t}</button>
+              <button key={t} type="button" className="popular-tag" onClick={() => handlePopular(t)}>{t}</button>
+            ))}
+          </div>
+
+          <p className="popular-title" style={{ marginTop: 16 }}><Grid size={14} /> Browse Categories</p>
+          <div className="popular-tags">
+            {CATEGORY_CHIPS.map(cat => (
+              <button key={cat.slug} type="button" className="popular-tag" onClick={() => handleCategory(cat.slug)}>
+                {cat.label}
+              </button>
             ))}
           </div>
         </div>

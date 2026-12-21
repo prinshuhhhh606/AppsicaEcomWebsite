@@ -67,12 +67,18 @@ const ProductCard = ({ product }) => {
         {product.stock === 0 && <div className="product-out-stock">Out of Stock</div>}
 
         <div className="product-card-overlay">
-          <button className={`overlay-btn wishlist-btn ${wishlisted ? 'active' : ''}`} onClick={handleWishlist} title="Wishlist">
+          <button
+            type="button"
+            className={`overlay-btn wishlist-btn ${wishlisted ? 'active' : ''}`}
+            onClick={handleWishlist}
+            title="Wishlist"
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
             <Heart size={18} fill={wishlisted ? 'currentColor' : 'none'} />
           </button>
-          <button className="overlay-btn view-btn" title="Quick View">
+          <span className="overlay-btn view-btn" title="View Product">
             <Eye size={18} />
-          </button>
+          </span>
         </div>
       </div>
 

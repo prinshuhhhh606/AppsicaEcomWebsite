@@ -306,6 +306,20 @@ const Navbar = () => {
                 )}
               </div>
 
+              {/* Mobile Search Button (visible when inline search bar is hidden on <=580px) */}
+              <button
+                type="button"
+                className="nav-action-btn mobile-search-btn"
+                onClick={() => setSearchOpen(true)}
+                title="Search Products"
+                aria-label="Search Products"
+              >
+                <div className="nav-action-icon-wrap">
+                  <Search size={22} />
+                </div>
+                <span className="nav-action-label">Search</span>
+              </button>
+
               {/* Wishlist */}
               <Link to="/wishlist" className="nav-action-btn" title="Wishlist">
                 <div className="nav-action-icon-wrap">
@@ -373,7 +387,7 @@ const Navbar = () => {
                         <small>Curated apparel & footwear</small>
                       </div>
                     </Link>
-                    <Link to="/category/home-living" className="cat-dropdown-item" onClick={() => setCategoriesOpen(false)}>
+                    <Link to="/category/home" className="cat-dropdown-item" onClick={() => setCategoriesOpen(false)}>
                       <div className="cat-item-icon home"><HomeIcon size={16} /></div>
                       <div>
                         <strong>Home & Living</strong>

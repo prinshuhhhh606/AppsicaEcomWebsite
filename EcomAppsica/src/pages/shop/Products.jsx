@@ -82,9 +82,17 @@ export default function Products() {
   const brandParam = searchParams.get('brand') || '';
   const queryParam = searchParams.get('q') || '';
 
-  const [products, setProducts] = useState([]);
+  // Instant 0ms synchronous product retrieval from RAM / storage
+  const [products, setProducts] = useState(() =>
+    productService.getImmediate({
+      categorySlug,
+      filter: filterParam,
+      brand: brandParam,
+      q: queryParam,
+    })
+  );
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !products || products.length === 0);
   const [error, setError] = useState('');
   const [query, setQuery] = useState(queryParam);
   const [prevQueryParam, setPrevQueryParam] = useState(queryParam);
@@ -112,10 +120,20 @@ export default function Products() {
     };
   }, []);
 
-  // Fetch products
+  // Fetch / Revalidate products in background without blocking UI
   useEffect(() => {
     let active = true;
-    setLoading(true);
+
+    // Fast-path: Synchronously serve memory cached products in 0ms
+    const immediate = productService.getImmediate({
+      categorySlug,
+      category,
+      filter: filterParam,
+      brand: brandParam,
+      q: queryParam,
+    });
+    setProducts(immediate);
+    setLoading(false);
 
     const queryParams = {
       sort,
@@ -133,13 +151,15 @@ export default function Products() {
     request
       .then((result) => {
         if (!active) return;
-        setProducts(getProducts(result));
+        const fresh = getProducts(result);
+        setProducts(fresh);
         setError('');
       })
       .catch((requestError) => {
         if (!active) return;
-        setProducts([]);
-        setError(readableError(requestError, 'Products could not be loaded. Please try again.'));
+        if (!products || products.length === 0) {
+          setError(readableError(requestError, 'Products could not be loaded. Please try again.'));
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
