@@ -66,7 +66,7 @@ const Footer = () => {
       {/* Value Proposition & Trust Badges Strip (ViVA Luxury Style) */}
       <div className="footer-trust-strip">
         <div className="container footer-trust-inner">
-          <div className="trust-item">
+          <Link to="/products" className="trust-item">
             <div className="trust-icon-box">
               <Truck size={22} />
             </div>
@@ -74,9 +74,9 @@ const Footer = () => {
               <strong>Free Shipping</strong>
               <small>On all orders over ₹999</small>
             </div>
-          </div>
+          </Link>
 
-          <div className="trust-item">
+          <Link to="/refund" className="trust-item">
             <div className="trust-icon-box">
               <RotateCcw size={22} />
             </div>
@@ -84,9 +84,9 @@ const Footer = () => {
               <strong>Easy Returns</strong>
               <small>30 days doorstep return policy</small>
             </div>
-          </div>
+          </Link>
 
-          <div className="trust-item">
+          <Link to="/privacy" className="trust-item">
             <div className="trust-icon-box">
               <ShieldCheck size={22} />
             </div>
@@ -94,9 +94,9 @@ const Footer = () => {
               <strong>Secure Payments</strong>
               <small>100% encrypted & verified</small>
             </div>
-          </div>
+          </Link>
 
-          <div className="trust-item">
+          <Link to="/track-order" className="trust-item">
             <div className="trust-icon-box">
               <Headphones size={22} />
             </div>
@@ -104,7 +104,7 @@ const Footer = () => {
               <strong>24/7 Support</strong>
               <small>Dedicated customer assistance</small>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
 
@@ -185,18 +185,18 @@ const Footer = () => {
           <div className="footer-col">
             <h4>Get In Touch</h4>
             <div className="footer-contact">
-              <div className="contact-item">
+              <a href="mailto:support@stunnerysl.com" className="contact-item">
                 <Mail size={16} />
                 <span>support@stunnerysl.com</span>
-              </div>
-              <div className="contact-item">
+              </a>
+              <a href="tel:+919876543210" className="contact-item">
                 <Phone size={16} />
                 <span>+91 98765 43210</span>
-              </div>
-              <div className="contact-item">
+              </a>
+              <Link to="/track-order" className="contact-item">
                 <MapPin size={16} />
                 <span>Mumbai, Maharashtra, India</span>
-              </div>
+              </Link>
             </div>
             <div className="footer-hours">
               <small>Mon – Sat: 9:00 AM – 8:00 PM IST</small>

@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   X,
@@ -43,6 +43,14 @@ const MobileMenu = ({ onClose }) => {
   const isVendorApproved = Boolean(isVendor && (user?.role === 'admin' || user?.vendorStatus === 'approved'));
   const isDeliveryApproved = Boolean(isDelivery && (user?.role === 'admin' || user?.deliveryStatus === 'approved'));
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -127,13 +135,13 @@ const MobileMenu = ({ onClose }) => {
             type="button"
             className="mobile-nav-item"
             style={{
-              background: 'rgba(99,102,241,0.08)',
+              background: 'rgba(6, 59, 44, 0.06)',
               border: 'none',
               width: '100%',
               textAlign: 'left',
               cursor: 'pointer',
               fontFamily: 'inherit',
-              color: '#818cf8',
+              color: '#063b2c',
               fontWeight: 600,
             }}
             onClick={() => {
@@ -153,13 +161,13 @@ const MobileMenu = ({ onClose }) => {
             type="button"
             className="mobile-nav-item"
             style={{
-              background: 'rgba(56,189,248,0.08)',
+              background: 'rgba(2, 132, 199, 0.08)',
               border: 'none',
               width: '100%',
               textAlign: 'left',
               cursor: 'pointer',
               fontFamily: 'inherit',
-              color: '#38bdf8',
+              color: '#0369a1',
               fontWeight: 600,
             }}
             onClick={() => {

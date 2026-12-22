@@ -10,6 +10,14 @@ import AppRoutes from './routes/AppRoutes';
 import { productService } from './services/productService';
 import './App.css';
 
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search]);
+  return null;
+}
+
 function Storefront() {
   const location = useLocation();
   const isVendorRoute = location.pathname.startsWith('/vendor');
@@ -37,6 +45,7 @@ function Storefront() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AuthProvider>
         <CartProvider>
           <WishlistProvider>

@@ -145,6 +145,9 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .trust-icon-box {
@@ -188,13 +191,14 @@
   background: #062e24;
   color: #ffffff;
   overflow: hidden;
+  padding-top: 72px;
 }
 
-.footer-inner {
+.footer .footer-inner {
   display: grid;
   grid-template-columns: 1.35fr 1fr 1fr 1fr;
   gap: 48px;
-  padding: 72px 0 56px;
+  padding-bottom: 56px;
 }
 
 /* Brand Column */
@@ -346,6 +350,13 @@
   font-size: 0.92rem;
   line-height: 1.5;
   opacity: 0.92;
+  text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.contact-item:hover {
+  color: #ffffff;
+  opacity: 1;
 }
 
 .contact-item svg {
@@ -416,10 +427,13 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
-  .footer-inner {
+  .footer {
+    padding-top: 56px;
+  }
+  .footer .footer-inner {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
-    padding: 60px 0 45px;
+    padding-bottom: 45px;
   }
 }
 
@@ -461,10 +475,13 @@
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
-  .footer-inner {
+  .footer {
+    padding-top: 44px;
+  }
+  .footer .footer-inner {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding: 40px 0 32px;
+    padding-bottom: 32px;
   }
   .footer-bottom {
     flex-direction: column;
