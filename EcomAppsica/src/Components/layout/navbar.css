@@ -610,7 +610,9 @@
 @media (max-width: 820px) {
   .navbar-topbar {
     height: 29px;
-    padding: 5px 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
     overflow: hidden;
   }
   .navbar-topbar-inner {
@@ -618,6 +620,7 @@
     white-space: nowrap;
     gap: 10px;
     font-size: 0.68rem;
+    justify-content: center;
   }
   .navbar-topbar .topbar-divider,
   .navbar-topbar .topbar-item:nth-child(n+4) {
@@ -649,7 +652,18 @@
     padding: 10px 0;
   }
   .navbar-main-inner {
-    gap: 8px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .navbar-logo {
+    gap: 7px;
+  }
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .logo-name {
+    font-size: 1.12rem;
   }
   .navbar-search-wrap {
     display: none;
@@ -658,25 +672,36 @@
     display: flex;
   }
   .navbar-action-group {
-    gap: 12px;
-  }
-  .logo-name {
-    font-size: 1.2rem;
-  }
-}
-
-@media (max-width: 390px) {
-  .navbar-action-group {
-    gap: 9px;
+    gap: 8px;
   }
   .nav-action-label {
     font-size: 0.64rem;
   }
+}
+
+@media (max-width: 480px) {
+  .navbar-topbar-inner {
+    font-size: 0.63rem;
+    gap: 6px;
+  }
+  .navbar-topbar .topbar-item:nth-child(n+2) {
+    display: none;
+  }
+  .navbar-action-group {
+    gap: 8px;
+  }
+  .nav-action-btn {
+    padding: 4px;
+  }
+  .nav-action-label {
+    display: none;
+  }
   .logo-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
   .logo-name {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 }
