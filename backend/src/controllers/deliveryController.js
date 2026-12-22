@@ -1156,8 +1156,22 @@ const verifyOtpAndDeliver = asyncHandler(async (req, res) => {
   const cleanOtp = String(otp).trim();
   const validOtp = String(order.deliveryOtp || '').trim();
 
-  // Validate OTP (or master bypass '9999' for testing environments if configured)
-  const isMatch = cleanOtp === validOtp || cleanOtp === '9999';
+  if (!validOtp) {
+    return res.status(400).json({
+      success: false,
+      message: 'Delivery OTP has not been generated yet. Please mark the order "Out for Delivery" first.',
+    });
+  }
+
+  if (order.deliveryOtpExpiresAt && new Date(order.deliveryOtpExpiresAt) < new Date()) {
+    return res.status(400).json({
+      success: false,
+      message: 'Delivery OTP has expired. Please contact support to regenerate a new OTP.',
+    });
+  }
+
+  // Strictly match against the customer's generated Delivery OTP (no hardcoded bypass)
+  const isMatch = cleanOtp === validOtp;
 
   if (!isMatch) {
     order.deliveryOtpAttempts = (order.deliveryOtpAttempts || 0) + 1;

@@ -254,7 +254,7 @@ const trackOrder = asyncHandler(async (req, res) => {
     returnReason: order.returnReason,
     deliveryStatus: order.deliveryStatus || 'Unassigned',
     deliveryPartner: order.deliveryPartner,
-    deliveryOtp: (isCustomerOwner || isAdmin || isAssignedRider) ? (order.deliveryOtp || '') : '', // Visible to verified customer or assigned delivery rider
+    deliveryOtp: (isCustomerOwner || isAdmin) ? (order.deliveryOtp || '') : '', // Strictly visible only to verified customer or admin
     deliveryDeliveredAt: order.deliveryDeliveredAt,
     deliveryFailedAt: order.deliveryFailedAt,
     deliveryFailureReason: order.deliveryFailureReason,
