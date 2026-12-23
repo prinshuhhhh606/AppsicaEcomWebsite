@@ -712,35 +712,36 @@ export default function AdminDashboard() {
                       gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
                       gap: '0.5rem 1rem',
                       marginTop: '0.75rem',
-                      fontSize: '0.8rem',
-                      background: 'rgba(0, 0, 0, 0.2)',
-                      padding: '0.75rem',
-                      borderRadius: '8px',
+                      fontSize: '0.82rem',
+                      background: '#f8f9f6',
+                      border: '1px solid #e5e7eb',
+                      padding: '0.85rem',
+                      borderRadius: '10px',
                     }}
                   >
                     <div>
-                      <span style={{ color: '#94a3b8', display: 'block', fontSize: '0.7rem' }}>EMAIL</span>
-                      <span style={{ color: '#e2e8f0' }}>{partner.email}</span>
+                      <span style={{ color: '#6b7280', fontWeight: 700, display: 'block', fontSize: '0.7rem' }}>EMAIL</span>
+                      <span style={{ color: '#111827', fontWeight: 600 }}>{partner.email}</span>
                     </div>
                     <div>
-                      <span style={{ color: '#94a3b8', display: 'block', fontSize: '0.7rem' }}>PHONE</span>
-                      <span style={{ color: '#e2e8f0' }}>{partner.phone || 'N/A'}</span>
+                      <span style={{ color: '#6b7280', fontWeight: 700, display: 'block', fontSize: '0.7rem' }}>PHONE</span>
+                      <span style={{ color: '#111827', fontWeight: 600 }}>{partner.phone || 'N/A'}</span>
                     </div>
                     <div>
-                      <span style={{ color: '#94a3b8', display: 'block', fontSize: '0.7rem' }}>VEHICLE</span>
-                      <span style={{ color: '#38bdf8', fontWeight: 600, textTransform: 'capitalize' }}>
+                      <span style={{ color: '#6b7280', fontWeight: 700, display: 'block', fontSize: '0.7rem' }}>VEHICLE</span>
+                      <span style={{ color: '#0369a1', fontWeight: 700, textTransform: 'capitalize' }}>
                         {partner.vehicleType || 'Bike'} {partner.vehicleNumber ? `(${partner.vehicleNumber})` : ''}
                       </span>
                     </div>
                     <div>
-                      <span style={{ color: '#94a3b8', display: 'block', fontSize: '0.7rem' }}>DRIVING LICENSE</span>
-                      <span style={{ color: '#f59e0b', fontWeight: 600 }}>
+                      <span style={{ color: '#6b7280', fontWeight: 700, display: 'block', fontSize: '0.7rem' }}>DRIVING LICENSE</span>
+                      <span style={{ color: '#b45309', fontWeight: 700 }}>
                         {partner.drivingLicenseNumber || 'Pending Submission'}
                       </span>
                     </div>
                     <div>
-                      <span style={{ color: '#94a3b8', display: 'block', fontSize: '0.7rem' }}>CITY / ZONE</span>
-                      <span style={{ color: '#e2e8f0' }}>{partner.deliveryCity || 'Mumbai'}</span>
+                      <span style={{ color: '#6b7280', fontWeight: 700, display: 'block', fontSize: '0.7rem' }}>CITY / ZONE</span>
+                      <span style={{ color: '#111827', fontWeight: 600 }}>{partner.deliveryCity || 'Mumbai'}</span>
                     </div>
                   </div>
                 </div>

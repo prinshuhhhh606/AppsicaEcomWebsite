@@ -160,19 +160,19 @@ export default function DeliveryAssignments() {
       {/* Info Notice: Seller-driven assignment rule */}
       <div
         style={{
-          background: 'rgba(99, 102, 241, 0.08)',
-          border: '1px solid rgba(99, 102, 241, 0.25)',
+          background: '#eef2ff',
+          border: '1px solid #c7d2fe',
           borderRadius: 10,
           padding: '0.85rem 1.15rem',
           marginBottom: '1.25rem',
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          fontSize: '0.84rem',
-          color: '#cbd5e1',
+          fontSize: '0.85rem',
+          color: '#1e293b',
         }}
       >
-        <Activity size={18} color="#818cf8" style={{ flexShrink: 0 }} />
+        <Activity size={18} color="#4f46e5" style={{ flexShrink: 0 }} />
         <span>
           <strong>Operational Workflow:</strong> Sellers package their products and assign the Delivery Partner directly from the Seller Dashboard upon marking items <em>Ready for Pickup</em>. Admin monitors the fleet and dispatches below.
         </span>
@@ -193,8 +193,8 @@ export default function DeliveryAssignments() {
               padding: '0.45rem 1rem',
               borderRadius: 8,
               border: 'none',
-              background: activeTab === 'all' ? '#6366f1' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTab === 'all' ? 'white' : '#94a3b8',
+              background: activeTab === 'all' ? '#063b2c' : '#f3f4f6',
+              color: activeTab === 'all' ? 'white' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -209,8 +209,8 @@ export default function DeliveryAssignments() {
               padding: '0.45rem 1rem',
               borderRadius: 8,
               border: 'none',
-              background: activeTab === 'assigned' ? '#6366f1' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTab === 'assigned' ? 'white' : '#94a3b8',
+              background: activeTab === 'assigned' ? '#063b2c' : '#f3f4f6',
+              color: activeTab === 'assigned' ? 'white' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -225,8 +225,8 @@ export default function DeliveryAssignments() {
               padding: '0.45rem 1rem',
               borderRadius: 8,
               border: 'none',
-              background: activeTab === 'pending' ? '#6366f1' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTab === 'pending' ? 'white' : '#94a3b8',
+              background: activeTab === 'pending' ? '#063b2c' : '#f3f4f6',
+              color: activeTab === 'pending' ? 'white' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -244,8 +244,8 @@ export default function DeliveryAssignments() {
               padding: '0.45rem 1rem',
               borderRadius: 8,
               border: 'none',
-              background: activeTab === 'audits' ? '#6366f1' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTab === 'audits' ? 'white' : '#94a3b8',
+              background: activeTab === 'audits' ? '#063b2c' : '#f3f4f6',
+              color: activeTab === 'audits' ? 'white' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -352,15 +352,15 @@ export default function DeliveryAssignments() {
           )}
         </div>
       ) : loading ? (
-        <div className="admin-card" style={{ textAlign: 'center', padding: '4rem 1rem', color: '#94a3b8' }}>
-          <RefreshCw size={32} className="spin-icon" style={{ margin: '0 auto 0.75rem' }} />
-          <p style={{ margin: 0 }}>Scanning dispatch queue and delivery statuses…</p>
+        <div className="admin-card" style={{ textAlign: 'center', padding: '4rem 1rem', color: '#4b5563' }}>
+          <RefreshCw size={32} className="spin-icon" style={{ margin: '0 auto 0.75rem', color: '#063b2c' }} />
+          <p style={{ margin: 0, fontWeight: 600 }}>Scanning dispatch queue and delivery statuses…</p>
         </div>
       ) : filteredOrders.length === 0 ? (
-        <div className="admin-card" style={{ textAlign: 'center', padding: '4rem 1rem', color: '#94a3b8' }}>
-          <CheckCircle size={44} style={{ margin: '0 auto 0.75rem', color: '#34d399', opacity: 0.6 }} />
-          <h3 style={{ color: '#f8fafc', fontSize: '1.1rem', margin: '0 0 0.25rem' }}>No Orders in this Queue</h3>
-          <p style={{ margin: 0, fontSize: '0.85rem' }}>
+        <div className="admin-card" style={{ textAlign: 'center', padding: '4rem 1rem', color: '#4b5563' }}>
+          <CheckCircle size={44} style={{ margin: '0 auto 0.75rem', color: '#10b981' }} />
+          <h3 style={{ color: '#111827', fontSize: '1.15rem', fontWeight: 800, margin: '0 0 0.25rem' }}>No Orders in this Queue</h3>
+          <p style={{ margin: 0, fontSize: '0.88rem', color: '#4b5563' }}>
             No dispatch records match the selected filter.
           </p>
         </div>

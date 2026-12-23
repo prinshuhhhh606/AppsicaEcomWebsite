@@ -309,7 +309,7 @@ export default function Checkout() {
             {/* Saved Addresses Chips */}
             {savedAddresses.length > 0 && (
               <div style={{ marginBottom: '1.25rem' }}>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 600, display: 'block', marginBottom: '0.65rem' }}>
+                <span style={{ fontSize: '0.85rem', color: '#374151', fontWeight: 700, display: 'block', marginBottom: '0.65rem' }}>
                   Choose from saved addresses:
                 </span>
                 <div className="saved-addresses-row">
@@ -355,14 +355,14 @@ export default function Checkout() {
                 style={{
                   marginTop: '1rem',
                   padding: '0.85rem 1rem',
-                  borderRadius: 8,
+                  borderRadius: 10,
                   fontSize: '0.85rem',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: 10,
-                  background: eligibilityCheck.allDeliverable ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.15)',
+                  background: eligibilityCheck.allDeliverable ? '#ecfdf5' : '#fef2f2',
                   border: `1px solid ${eligibilityCheck.allDeliverable ? '#10b981' : '#ef4444'}`,
-                  color: eligibilityCheck.allDeliverable ? '#34d399' : '#f87171',
+                  color: eligibilityCheck.allDeliverable ? '#065f46' : '#991b1b',
                 }}
               >
                 {eligibilityCheck.allDeliverable ? (
@@ -372,7 +372,9 @@ export default function Checkout() {
                 )}
                 <div>
                   <strong>{eligibilityCheck.allDeliverable ? '✓ Delivery Available to this Address' : '⚠️ Delivery Area Restriction'}</strong>
-                  <div style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: 2 }}>{eligibilityCheck.message}</div>
+                  <div style={{ fontSize: '0.8rem', color: eligibilityCheck.allDeliverable ? '#047857' : '#b91c1c', marginTop: 2 }}>
+                    {eligibilityCheck.message}
+                  </div>
                 </div>
               </div>
             )}
@@ -384,7 +386,7 @@ export default function Checkout() {
               <h2>
                 <span className="step-num">2</span> Payment Method
               </h2>
-              <span style={{ color: '#10b981', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <span style={{ color: '#059669', fontSize: '0.85rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                 <ShieldCheck size={16} /> 256-bit SSL Protected
               </span>
             </div>
@@ -394,8 +396,8 @@ export default function Checkout() {
               onSelect={(method) => setPaymentMethod(method)}
             />
 
-            <div style={{ marginTop: '1.25rem', padding: '0.85rem', background: 'rgba(255,255,255,0.02)', borderRadius: 8, fontSize: '0.85rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <LockKeyhole size={15} color="#818cf8" />
+            <div style={{ marginTop: '1.25rem', padding: '0.85rem 1rem', background: '#f8f9f6', border: '1px solid #eaede7', borderRadius: 10, fontSize: '0.85rem', color: '#374151', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <LockKeyhole size={15} color="#063b2c" />
               <span>Real-time transaction recording with instantaneous receipt & invoice generation.</span>
             </div>
           </div>
@@ -410,7 +412,7 @@ export default function Checkout() {
               onRemove={handleRemoveCoupon}
               appliedCoupon={appliedCoupon}
             />
-            <small style={{ color: '#64748b', display: 'block', marginTop: '0.5rem', fontSize: '0.78rem' }}>
+            <small style={{ color: '#4b5563', display: 'block', marginTop: '0.5rem', fontSize: '0.78rem' }}>
               Try coupons: <b>WELCOME10</b>, <b>STUNNER20</b>, or <b>FLAT100</b>
             </small>
           </div>
@@ -450,26 +452,26 @@ export default function Checkout() {
 
             {gatewayModal.step === 'confirm' && (
               <>
-                <h3 style={{ fontSize: '1.35rem', color: '#f8fafc', margin: '0 0 0.5rem' }}>
+                <h3 style={{ fontSize: '1.35rem', color: '#111827', margin: '0 0 0.5rem' }}>
                   {paymentMethod === 'upi' ? 'Authorize UPI Transfer' : 'Complete Razorpay Payment'}
                 </h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: 0 }}>
+                <p style={{ color: '#4b5563', fontSize: '0.9rem', margin: 0 }}>
                   Order amount payable to StunnerYsl Studio:
                 </p>
                 <div className="gateway-amount">{formatPrice(grandTotal)}</div>
 
-                <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: 10, textAlign: 'left', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
+                <div style={{ padding: '1rem', background: '#f8f9f6', border: '1px solid #eaede7', borderRadius: 10, textAlign: 'left', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                    <span style={{ color: '#94a3b8' }}>Merchant:</span>
-                    <b>StunnerYsl Official</b>
+                    <span style={{ color: '#4b5563' }}>Merchant:</span>
+                    <b style={{ color: '#111827' }}>StunnerYsl Official</b>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                    <span style={{ color: '#94a3b8' }}>Method:</span>
-                    <b>{paymentMethod === 'upi' ? 'UPI (Google Pay / PhonePe)' : 'Credit / Debit Card (Razorpay)'}</b>
+                    <span style={{ color: '#4b5563' }}>Method:</span>
+                    <b style={{ color: '#111827' }}>{paymentMethod === 'upi' ? 'UPI (Google Pay / PhonePe)' : 'Credit / Debit Card (Razorpay)'}</b>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Deliver to:</span>
-                    <b>{address.name || 'Shopper'}</b>
+                    <span style={{ color: '#4b5563' }}>Deliver to:</span>
+                    <b style={{ color: '#111827' }}>{address.name || 'Shopper'}</b>
                   </div>
                 </div>
 
@@ -496,20 +498,20 @@ export default function Checkout() {
 
             {gatewayModal.step === 'processing' && (
               <>
-                <h3 style={{ fontSize: '1.25rem', color: '#f8fafc' }}>Processing Transaction</h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Communicating with banking network…</p>
+                <h3 style={{ fontSize: '1.25rem', color: '#111827' }}>Processing Transaction</h3>
+                <p style={{ color: '#4b5563', fontSize: '0.85rem' }}>Communicating with banking network…</p>
                 <div className="gateway-spinner" />
-                <p style={{ color: '#64748b', fontSize: '0.8rem' }}>Please do not refresh or close this window.</p>
+                <p style={{ color: '#6b7280', fontSize: '0.8rem' }}>Please do not refresh or close this window.</p>
               </>
             )}
 
             {gatewayModal.step === 'success' && (
               <>
-                <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(16, 185, 129, 0.2)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
+                <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#dcfce7', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
                   <CheckCircle size={32} />
                 </div>
-                <h3 style={{ fontSize: '1.35rem', color: '#10b981', margin: '0 0 0.5rem' }}>Payment Authorized!</h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Saving confirmed order into database…</p>
+                <h3 style={{ fontSize: '1.35rem', color: '#059669', margin: '0 0 0.5rem' }}>Payment Authorized!</h3>
+                <p style={{ color: '#4b5563', fontSize: '0.9rem' }}>Saving confirmed order into database…</p>
               </>
             )}
           </div>
